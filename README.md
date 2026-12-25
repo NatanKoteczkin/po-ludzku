@@ -1,2 +1,2 @@
-# po-ludzku
+# z-polskiego-na-polski
 Narzędzie AI zamieniające skomplikowane umowy i pisma urzędowe na prosty język. Wyciąga główny sens, terminy, opłaty i potencjalne haczyki w trzech trybach do wyboru.
