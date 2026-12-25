@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Po ludzku – uprość trudny tekst</title>
+<meta name="description" content="Demo: trudne polskie pisma napisane prostym językiem.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500&family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f8f6f1;--card:#fdfcf9;--card2:#f0ede5;--ink:#161616;--muted:#5c5a55;--line:#d8d4ca;--acc:#1f5c46;--on:#fff;--mark:#ebe7dd;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121312;--card:#181a18;--card2:#1f2320;--ink:#eeece6;--muted:#a5a39b;--line:#353833;--acc:#8ac7ab;--on:#0d1a14;--mark:#2a2e2a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121312;--card:#181a18;--card2:#1f2320;--ink:#eeece6;--muted:#a5a39b;--line:#353833;--acc:#8ac7ab;--on:#0d1a14;--mark:#2a2e2a;color-scheme:dark}
+*{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Atkinson Hyperlegible Next',system-ui,sans-serif}
+.wrap{max-width:68ch;margin:0 auto;padding:0 20px}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.15}
+h1{font-size:clamp(2.4rem,8vw,3.8rem);margin:0 0 20px}
+header{padding:88px 0 72px}
+.block{border-top:1px solid var(--line);padding:56px 0}
+.block>h2{font-size:2rem;margin:0 0 24px}
+.cta,button{display:inline-block;font:inherit;font-weight:700;padding:12px 22px;border-radius:4px;border:1px solid var(--acc);background:var(--acc);color:var(--on);cursor:pointer;text-decoration:none;transition:opacity .2s,background .2s,color .2s}
+.cta:hover,button:hover:enabled{opacity:.85}
+button.ghost{background:transparent;color:var(--acc)}
+button.ghost:hover:enabled{background:var(--acc);color:var(--on);opacity:1}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.grid,.col{display:flex;flex-direction:column;gap:20px;min-width:0}
+section.panel{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:14px}
+section.summary{background:var(--card2)}
+section h2{font-size:1.4rem;margin:0}
+label,legend{font-weight:700}
+textarea{width:100%;min-height:200px;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:4px;background:transparent;color:inherit;font:inherit}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}
+.mode{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:4px;font-weight:400;cursor:pointer;transition:border-color .2s}
+.mode:hover,.mode.sel{border-color:var(--acc)}
+input{accent-color:var(--acc)}
+.len input{width:100%;height:32px;margin:0}
+.len output{color:var(--acc)}
+.out{min-height:100px;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty,.note{color:var(--muted)}
+.note{font-size:.9rem;margin:0}
+.err{margin:0;padding:10px 12px;background:var(--mark)}
+.summary h3{font-size:1rem;margin:0 0 4px;color:var(--acc)}
+.summary p,.summary ul{margin:0;overflow-wrap:anywhere}
+.summary ul{padding-left:20px}
+ol,.list{list-style:none;margin:0;padding:0}
+ol li,.list li,details{border-bottom:1px solid var(--line);padding:16px 0}
+h3{margin:0;font-size:1.05rem}
+li p,details p{margin:4px 0 0;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:12px 8px;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;transition:color .2s}
+summary:hover{color:var(--acc)}
+footer{padding:32px 0 56px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap"><header><h1>Zrozum pismo, zanim je podpiszesz.</h1><p>Zobacz na przykładach, jak trudny tekst zmienia się w prosty.</p><a class="cta" href="#narzedzie">Zobacz przykłady</a></header><div class="block" id="narzedzie"><div id="root"></div></div><div class="block"><h2>O projekcie</h2><p>Pełna wersja upraszcza dowolny wklejony tekst za pomocą AI. Ta strona pokazuje jej pomysł na trzech zmyślonych przykładach. To nie jest porada prawna.</p></div><footer class="block note">Po ludzku. Prostszy tekst, ta sama treść do sprawdzenia w oryginale.</footer></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+const h = React.createElement;
+const {useState, useRef} = React;
+const EX = [
+ {name:'Pismo z urzędu',
+  src:'Wzywa się Stronę do uzupełnienia braków formalnych wniosku poprzez złożenie brakującego załącznika w terminie 7 dni od dnia doręczenia niniejszego wezwania, pod rygorem pozostawienia wniosku bez rozpoznania.',
+  out:'W Twoim wniosku brakuje załącznika. Masz 7 dni od dnia, w którym dostałeś to pismo, żeby go donieść.',
+  sens:'Urząd nie może zająć się wnioskiem, bo czegoś w nim brakuje. Trzeba to uzupełnić na czas.',
+  todo:['Złóż brakujący załącznik w ciągu 7 dni od doręczenia.','Jeśli tego nie zrobisz, urząd nie rozpatrzy wniosku.'],
+  warn:['„Doręczenie” to dzień, w którym pismo do Ciebie dotarło.','„Bez rozpoznania” znaczy, że nikt nie oceni wniosku.']},
+ {name:'Umowa na internet',
+  src:'Umowa zostaje zawarta na czas określony 24 miesięcy. W przypadku jej rozwiązania przez Abonenta przed upływem tego okresu Operator może żądać zwrotu przyznanej ulgi, pomniejszonej proporcjonalnie o okres obowiązywania umowy.',
+  out:'Umowa trwa 24 miesiące. Jeśli zrezygnujesz wcześniej, możesz musieć oddać część zniżki, którą dostałeś.',
+  sens:'To umowa na dwa lata. Wcześniejsza rezygnacja może kosztować.',
+  todo:['Zanim zrezygnujesz, zapytaj operatora, ile wyniesie opłata.','Im później zrezygnujesz, tym mniej powinieneś oddać.'],
+  warn:['„Ulga” to zniżka otrzymana przy podpisaniu umowy.','„Proporcjonalnie” znaczy: zależnie od tego, ile czasu już minęło.']},
+ {name:'Regulamin sklepu',
+  src:'Konsumentowi przysługuje prawo odstąpienia od umowy zawartej na odległość w terminie 14 dni od dnia otrzymania towaru bez podawania przyczyny. Bezpośrednie koszty zwrotu ponosi Konsument.',
+  out:'Możesz zrezygnować z zakupu przez internet w ciągu 14 dni od otrzymania rzeczy. Nie musisz mówić dlaczego. Za odesłanie płacisz Ty.',
+  sens:'Masz 14 dni na rezygnację z zakupu. Koszt odesłania jest po Twojej stronie.',
+  todo:['W ciągu 14 dni daj sklepowi znać, że rezygnujesz.','Odeślij towar i opłać przesyłkę.'],
+  warn:['„Odstąpienie od umowy” to rezygnacja z zakupu.','„Umowa na odległość” to np. zakup przez internet lub telefon.']}
+];
+
+function App(){
+  const [i,setI] = React.useState(0);
+  const e = EX[i];
+  return h('div',{className:'col'},
+    h('p',{className:'note'},'To demo. Wyniki przygotowano wcześniej, nic nie jest tłumaczone na żywo. Wybierz przykład:'),
+    EX.map((x,n)=>h('button',{key:n,className:n===i?'':'ghost','aria-pressed':n===i,onClick:()=>setI(n)},x.name)),
+    h('section',{className:'panel'},h('h2',null,'Trudny tekst'),h('p',null,e.src)),
+    h('section',{className:'panel'},h('h2',null,'Prosta wersja'),h('p',null,e.out)),
+    h('section',{className:'panel summary'},
+      h('h2',null,'📌 Podsumowanie – o co tu chodzi?'),
+      h('div',null,h('h3',null,'Główny sens'),h('p',null,e.sens)),
+      [['Co musisz zrobić / konsekwencje',e.todo],['Na co uważać',e.warn]].map(([t,v])=>
+        h('div',{key:t},h('h3',null,t),h('ul',null,v.map(x=>h('li',{key:x},x))))))
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>
